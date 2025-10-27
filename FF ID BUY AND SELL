@@ -1,0 +1,515 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>FF Community — Services & Team Finder</title>
+  <meta name="description" content="Free Fire community marketplace for coaching, team finding and services — demo template." />
+  <style>
+    /* ---------- Basic Reset & Vars ---------- */
+    :root{
+      --bg: #0f1724;
+      --card: #0f1724;
+      --muted: #9aa4b2;
+      --accent: #ff6b6b;
+      --accent-2: #7c5cff;
+      --glass: rgba(255,255,255,0.04);
+      --glass-2: rgba(255,255,255,0.02);
+      --radius: 12px;
+      --maxw: 1100px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: linear-gradient(180deg,#061025 0%, #071a2b 55%, #071322 100%);
+      color:#e6eef8;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      padding:24px;
+      display:flex;
+      align-items:start;
+      justify-content:center;
+    }
+
+    .container{
+      width:100%;
+      max-width:var(--maxw);
+    }
+
+    header{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      margin-bottom:18px;
+    }
+    .brand{
+      display:flex;
+      gap:12px;
+      align-items:center;
+    }
+    .logo{
+      width:48px;height:48px;border-radius:10px;
+      background: linear-gradient(135deg,var(--accent),var(--accent-2));
+      display:flex;align-items:center;justify-content:center;font-weight:700;font-size:18px;
+      box-shadow: 0 6px 18px rgba(124,92,255,0.18);
+    }
+    h1{font-size:20px;margin:0}
+    p.lead{margin:0;color:var(--muted);font-size:13px}
+
+    nav{display:flex;gap:8px;align-items:center}
+    .btn{
+      appearance:none;border:0;padding:8px 12px;border-radius:10px;cursor:pointer;
+      background:linear-gradient(90deg,#0b1220, #0b1826);color:#e6eef8;font-weight:600;font-size:14px;
+      box-shadow: inset 0 -1px 0 rgba(255,255,255,0.02);
+    }
+    .btn.primary{
+      background:linear-gradient(90deg,var(--accent),var(--accent-2));
+      color:white;
+      box-shadow: 0 8px 24px rgba(124,92,255,0.14);
+    }
+
+    /* ---------- Hero ---------- */
+    .hero{
+      background:linear-gradient(180deg, rgba(124,92,255,0.06), transparent);
+      border-radius:var(--radius);
+      padding:20px;
+      display:flex;
+      gap:18px;
+      align-items:center;
+      margin-bottom:18px;
+      box-shadow: 0 6px 30px rgba(2,6,23,0.5);
+      border: 1px solid rgba(255,255,255,0.03);
+    }
+    .hero-left{flex:1}
+    .hero-right{width:320px;min-width:240px}
+    .search-bar{display:flex;gap:8px;margin-top:12px}
+    .search-bar input{
+      flex:1;padding:10px 12px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);
+      background:var(--glass);color:inherit;font-size:14px;
+    }
+    .filters{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+    .chip{background:var(--glass-2);padding:8px 10px;border-radius:999px;color:var(--muted);font-size:13px;border:1px solid rgba(255,255,255,0.02)}
+
+    /* ---------- Grid / Listings ---------- */
+    .grid{
+      display:grid;
+      grid-template-columns: 1fr 340px;
+      gap:18px;
+    }
+    .listings{
+      background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent);
+      padding:16px;border-radius:var(--radius);min-height:320px;border:1px solid rgba(255,255,255,0.03);
+    }
+    .right-col{
+      position:sticky;top:24px;
+      background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent);
+      padding:16px;border-radius:var(--radius);border:1px solid rgba(255,255,255,0.03);
+      height:max-content;
+    }
+
+    .cards{display:grid;gap:12px}
+    .card{
+      display:flex;gap:12px;align-items:center;padding:12px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);
+      border:1px solid rgba(255,255,255,0.02);
+    }
+    .avatar{
+      width:66px;height:66px;border-radius:10px;background:linear-gradient(135deg,#3b82f6,#7c5cff);
+      display:flex;align-items:center;justify-content:center;font-weight:700;font-size:18px;
+      flex-shrink:0;
+    }
+    .meta{flex:1}
+    .meta h3{margin:0;font-size:15px}
+    .meta p{margin:4px 0 0 0;color:var(--muted);font-size:13px}
+    .price{font-weight:700;color:var(--accent-2);font-size:14px}
+
+    .tags{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+    .tag{background:rgba(255,255,255,0.03);padding:6px 8px;border-radius:999px;font-size:12px;color:var(--muted)}
+
+    .actions{display:flex;gap:8px}
+    .btn.ghost{background:transparent;border:1px solid rgba(255,255,255,0.06);color:#dfe9ff}
+
+    /* ---------- Footer / small ---------- */
+    footer{margin-top:18px;color:var(--muted);font-size:13px;text-align:center}
+
+    /* ---------- Modal ---------- */
+    .modal-backdrop{
+      position:fixed;inset:0;background:rgba(2,6,23,0.6);display:none;align-items:center;justify-content:center;padding:20px;z-index:60;
+    }
+    .modal{width:100%;max-width:760px;background:linear-gradient(180deg,#071422,#071621);padding:18px;border-radius:14px;border:1px solid rgba(255,255,255,0.03);box-shadow:0 12px 40px rgba(2,6,23,0.7)}
+    .modal h2{margin:0 0 8px 0}
+    .modal .muted{color:var(--muted);font-size:13px;margin-bottom:12px}
+
+    /* ---------- Form small ---------- */
+    form.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+    label{font-size:13px;color:var(--muted);display:block;margin-bottom:6px}
+    input[type="text"],textarea,select,input[type="email"]{
+      width:100%;padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,0.03);background:transparent;color:inherit;
+    }
+    textarea{min-height:120px;resize:vertical}
+
+    /* ---------- Responsive ---------- */
+    @media (max-width:980px){
+      .grid{grid-template-columns:1fr}
+      .hero-right{display:none}
+      .right-col{position:static}
+    }
+
+    @media (max-width:420px){
+      header{flex-direction:column;align-items:flex-start;gap:8px}
+      .logo{width:44px;height:44px}
+      .brand h1{font-size:16px}
+    }
+
+    /* small utility */
+    .muted{color:var(--muted)}
+  </style>
+</head>
+<body>
+  <div class="container" id="app">
+    <header>
+      <div class="brand">
+        <div class="logo">FF</div>
+        <div>
+          <h1>FF Community</h1>
+          <p class="lead">Find coaches, teammates, and services — demo template (no account trading).</p>
+        </div>
+      </div>
+      <nav>
+        <button class="btn" id="btn-add">Add Listing</button>
+        <button class="btn" id="btn-login">Login</button>
+      </nav>
+    </header>
+
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-left">
+        <h2 id="hero-title">Grow stronger — connect with players and coaches</h2>
+        <p class="muted">Offer or request coaching sessions, team tryouts, in-game design services, and more.</p>
+
+        <div class="search-bar" role="search" aria-label="Search listings">
+          <input id="searchInput" type="text" placeholder="Search by service, player name, role, or tag…" aria-label="Search listings">
+          <button class="btn primary" id="searchBtn">Search</button>
+        </div>
+
+        <div class="filters" aria-hidden="false">
+          <div class="chip" data-filter="all">All</div>
+          <div class="chip" data-filter="coaching">Coaching</div>
+          <div class="chip" data-filter="team">Team Finder</div>
+          <div class="chip" data-filter="boost">Boosting (Acceptable only as guidance)</div>
+          <div class="chip" data-filter="design">Design/Skins</div>
+        </div>
+      </div>
+
+      <div class="hero-right">
+        <div style="padding:12px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);border:1px solid rgba(255,255,255,0.03)">
+          <h3 style="margin:0 0 6px 0">Quick Stats</h3>
+          <p class="muted" style="margin:0 0 12px 0">Community members and recent activity (demo)</p>
+          <div style="display:flex;gap:10px;align-items:center;">
+            <div style="flex:1">
+              <div class="muted" style="font-size:12px">Members</div>
+              <div style="font-weight:700;font-size:18px">1,428</div>
+            </div>
+            <div style="flex:1">
+              <div class="muted" style="font-size:12px">Active listings</div>
+              <div style="font-weight:700;font-size:18px" id="activeCount">12</div>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top:12px;padding:12px;border-radius:10px;background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent);border:1px solid rgba(255,255,255,0.03)">
+          <div style="display:flex;align-items:center;gap:8px">
+            <div class="avatar" style="width:44px;height:44px;font-size:15px">GM</div>
+            <div>
+              <div style="font-weight:700">Game Master (demo)</div>
+              <div class="muted" style="font-size:13px">Community Guide</div>
+            </div>
+          </div>
+          <p class="muted" style="margin-top:10px;font-size:13px">Reminder: trading accounts is against Garena's Terms of Service — use this site for services and community connecting only.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="grid" style="margin-top:18px">
+      <main class="listings" id="listings">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+          <div>
+            <strong>Listings</strong>
+            <div class="muted" style="font-size:13px">Browse services, coaches, and teams</div>
+          </div>
+          <div class="muted" style="font-size:13px" id="resultsCount">12 results</div>
+        </div>
+
+        <div class="cards" id="cardsContainer" aria-live="polite">
+          <!-- listing cards injected by JS -->
+        </div>
+      </main>
+
+      <aside class="right-col" aria-labelledby="right-title">
+        <h3 id="right-title">Post a service (demo)</h3>
+        <p class="muted" style="margin-top:6px">This demo stores listings in your browser session only.</p>
+
+        <form id="addForm" style="margin-top:12px">
+          <label>Title
+            <input type="text" id="fTitle" placeholder="e.g., 1-on-1 coaching — ranked tips">
+          </label>
+
+          <label>Category
+            <select id="fCategory">
+              <option value="coaching">Coaching</option>
+              <option value="team">Team Finder</option>
+              <option value="design">Design</option>
+              <option value="guidance">Guidance</option>
+            </select>
+          </label>
+
+          <label>Price or rate (optional)
+            <input type="text" id="fPrice" placeholder="e.g., $10/session or Free">
+          </label>
+
+          <label>Short Description
+            <input type="text" id="fDesc" placeholder="Short summary (max 120 chars)">
+          </label>
+
+          <label>Tags (comma separated)
+            <input type="text" id="fTags" placeholder="coach,ranked,sniping">
+          </label>
+
+          <div style="display:flex;gap:8px;margin-top:8px">
+            <button type="button" class="btn primary" id="postBtn">Post (demo)</button>
+            <button type="reset" class="btn ghost">Reset</button>
+          </div>
+        </form>
+      </aside>
+    </div>
+
+    <footer>
+      <div>Built as a demo template — do not use for account trading. Publish with GitHub Pages or similar.</div>
+    </footer>
+  </div>
+
+  <!-- Modal / Login + Listing detail -->
+  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal" id="modal">
+      <button id="closeModal" class="btn" style="float:right">Close</button>
+      <div id="modalContent">
+        <!-- content injected by JS -->
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /**********************
+     * Demo data & helpers
+     **********************/
+    const sampleListings = [
+      { id:1, title:"1-on-1 Ranked Coaching", category:"coaching", price:"$12 / session", desc:"Personalized coaching focussing on strategy and rotations.", tags:["coach","ranked","strategy"], author:"AlphaPro"},
+      { id:2, title:"Team Tryout — Squad Support", category:"team", price:"Free", desc:"Looking for clutch support players for squad tournaments.", tags:["team","support","tryout"], author:"Razor"},
+      { id:3, title:"Aim & Sensitivity Guidance", category:"coaching", price:"$8 / session", desc:"Fix your aim and sensitivity for better headshots.", tags:["aim","sensitivity","coach"], author:"Sn1per"},
+      { id:4, title:"Custom Banner / Avatar Design", category:"design", price:"$15", desc:"Custom artwork for your profile and banners.", tags:["design","avatar","art"], author:"PxlStudio"},
+      { id:5, title:"Strategy Workshop — Duo Tactics", category:"coaching", price:"$6", desc:"Duo tactics and communication drills.", tags:["duo","communication","coach"], author:"CoachL"}
+    ];
+
+    // Keep listings in session (reload clears)
+    let listings = JSON.parse(sessionStorage.getItem('ff_listings')) || sampleListings.slice();
+
+    // Utility: create element from HTML
+    function htmlToElement(html){
+      const template = document.createElement('template');
+      template.innerHTML = html.trim();
+      return template.content.firstChild;
+    }
+
+    /**********************
+     * Render logic
+     **********************/
+    const cardsContainer = document.getElementById('cardsContainer');
+    const resultsCount = document.getElementById('resultsCount');
+    const activeCount = document.getElementById('activeCount');
+
+    function renderListings(filterText = '', filterCategory = 'all') {
+      const t = filterText.trim().toLowerCase();
+      const filtered = listings.filter(item => {
+        if(filterCategory !== 'all' && item.category !== filterCategory) return false;
+        if(!t) return true;
+        const hay = (item.title + ' ' + item.desc + ' ' + item.tags.join(' ') + ' ' + item.author).toLowerCase();
+        return hay.includes(t);
+      });
+
+      cardsContainer.innerHTML = '';
+      filtered.forEach(item => {
+        const card = htmlToElement(`
+          <div class="card" data-id="${item.id}">
+            <div class="avatar" aria-hidden="true">${item.author.slice(0,2).toUpperCase()}</div>
+            <div class="meta">
+              <h3>${escapeHtml(item.title)}</h3>
+              <p class="muted">${escapeHtml(item.desc)}</p>
+              <div class="tags">${item.tags.map(t=>' <span class="tag">'+escapeHtml(t)+'</span>').join('')}</div>
+            </div>
+            <div style="display:flex;flex-direction:column;align-items:flex-end;gap:8px">
+              <div class="price">${escapeHtml(item.price||'Free')}</div>
+              <div class="actions">
+                <button class="btn" data-action="view" aria-label="View details">View</button>
+                <button class="btn primary" data-action="contact" aria-label="Contact">Contact</button>
+              </div>
+            </div>
+          </div>
+        `);
+
+        // attach actions
+        card.querySelector('[data-action="view"]').addEventListener('click', ()=>openDetail(item.id));
+        card.querySelector('[data-action="contact"]').addEventListener('click', ()=>openContact(item));
+        cardsContainer.appendChild(card);
+      });
+
+      resultsCount.textContent = filtered.length + ' result' + (filtered.length!==1?'s':'');
+      activeCount.textContent = listings.length;
+      sessionStorage.setItem('ff_listings', JSON.stringify(listings));
+    }
+
+    // escape helper
+    function escapeHtml(s = '') {
+      return String(s).replace(/[&<>"']/g, (m)=>({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' })[m]);
+    }
+
+    /**********************
+     * Modal logic
+     **********************/
+    const backdrop = document.getElementById('modalBackdrop');
+    const modalContent = document.getElementById('modalContent');
+    const closeModal = document.getElementById('closeModal');
+
+    function openModal(html){
+      modalContent.innerHTML = html;
+      backdrop.style.display = 'flex';
+      backdrop.setAttribute('aria-hidden','false');
+    }
+    function closeModalFn(){
+      backdrop.style.display = 'none';
+      backdrop.setAttribute('aria-hidden','true');
+    }
+    closeModal.addEventListener('click', closeModalFn);
+    backdrop.addEventListener('click', (e)=>{ if(e.target === backdrop) closeModalFn(); });
+
+    function openDetail(id){
+      const item = listings.find(x=>x.id===id);
+      if(!item) return;
+      openModal(`
+        <h2>${escapeHtml(item.title)}</h2>
+        <div class="muted">By ${escapeHtml(item.author)} — ${escapeHtml(item.category)}</div>
+        <p style="margin-top:12px">${escapeHtml(item.desc)}</p>
+        <div style="margin-top:8px"><strong>Tags:</strong> ${item.tags.map(t=>'<span class="tag" style="margin-left:6px">'+escapeHtml(t)+'</span>').join('')}</div>
+        <div style="display:flex;gap:8px;margin-top:12px">
+          <button class="btn primary" id="modalContact">Contact</button>
+          <button class="btn" id="modalClose">Close</button>
+        </div>
+      `);
+      document.getElementById('modalContact').addEventListener('click', ()=>openContact(item));
+      document.getElementById('modalClose').addEventListener('click', closeModalFn);
+    }
+
+    function openContact(item){
+      openModal(`
+        <h2>Contact ${escapeHtml(item.author)}</h2>
+        <div class="muted">This demo opens a local contact form (no messages are sent).</div>
+        <form id="contactForm" style="margin-top:12px">
+          <label>Name<input type="text" id="cName" required></label>
+          <label>Email (optional)<input type="email" id="cEmail"></label>
+          <label>Message<textarea id="cMsg" placeholder="Introduce yourself and your request"></textarea></label>
+          <div style="display:flex;gap:8px;margin-top:8px">
+            <button class="btn primary" type="submit">Send (demo)</button>
+            <button class="btn" type="button" id="contactCancel">Cancel</button>
+          </div>
+        </form>
+      `);
+      document.getElementById('contactForm').addEventListener('submit', (e)=>{
+        e.preventDefault();
+        const name = document.getElementById('cName').value.trim();
+        // demo: show thanks
+        modalContent.innerHTML = '<h2>Message queued (demo)</h2><p class="muted">No real messages are sent in this demo. Remember: do not use this site to trade accounts.</p><div style="margin-top:12px"><button class="btn primary" id="okClose">OK</button></div>';
+        document.getElementById('okClose').addEventListener('click', closeModalFn);
+      });
+      document.getElementById('contactCancel').addEventListener('click', closeModalFn);
+    }
+
+    /**********************
+     * Search & Filter
+     **********************/
+    const searchInput = document.getElementById('searchInput');
+    const searchBtn = document.getElementById('searchBtn');
+    const chips = document.querySelectorAll('.chip');
+
+    let selectedFilter = 'all';
+    chips.forEach(ch => {
+      ch.addEventListener('click', ()=>{
+        chips.forEach(x=>x.style.outline='none');
+        ch.style.outline = '2px solid rgba(124,92,255,0.16)';
+        selectedFilter = ch.dataset.filter || 'all';
+        renderListings(searchInput.value, selectedFilter);
+      });
+    });
+
+    searchBtn.addEventListener('click', ()=>renderListings(searchInput.value, selectedFilter));
+    searchInput.addEventListener('keydown', (e)=>{ if(e.key === 'Enter') renderListings(searchInput.value, selectedFilter); });
+
+    /**********************
+     * Add listing form
+     **********************/
+    document.getElementById('postBtn').addEventListener('click', ()=>{
+      const title = document.getElementById('fTitle').value.trim();
+      const category = document.getElementById('fCategory').value;
+      const price = document.getElementById('fPrice').value.trim() || 'Free';
+      const desc = document.getElementById('fDesc').value.trim();
+      const tags = document.getElementById('fTags').value.split(',').map(s=>s.trim().toLowerCase()).filter(Boolean);
+
+      if(!title || !desc){
+        alert('Please provide a title and short description.');
+        return;
+      }
+      const newItem = {
+        id: Date.now(),
+        title, category, price, desc, tags, author: 'You (demo)'
+      };
+      listings.unshift(newItem);
+      renderListings(searchInput.value, selectedFilter);
+      document.getElementById('addForm').reset();
+      // visual feedback: open modal
+      openModal(`<h2>Posted (demo)</h2><p class="muted">Your listing was added to this session only.</p><div style="margin-top:12px"><button class="btn primary" id="closeOk">OK</button></div>`);
+      document.getElementById('closeOk').addEventListener('click', ()=>{ closeModalFn(); });
+    });
+
+    /**********************
+     * Login modal (demo)
+     **********************/
+    document.getElementById('btn-login').addEventListener('click', ()=>{
+      openModal(`
+        <h2>Login (demo)</h2>
+        <div class="muted">This site doesn't implement real accounts — demo only.</div>
+        <form id="loginForm" style="margin-top:12px">
+          <label>Email<input type="email" id="liEmail" required></label>
+          <label>Password<input type="password" id="liPass" required></label>
+          <div style="display:flex;gap:8px;margin-top:8px">
+            <button class="btn primary" type="submit">Login</button>
+            <button class="btn" id="liCancel" type="button">Cancel</button>
+          </div>
+        </form>
+      `);
+      document.getElementById('loginForm').addEventListener('submit', (e)=>{ e.preventDefault(); alert('Logged in (demo)'); closeModalFn(); });
+      document.getElementById('liCancel').addEventListener('click', closeModalFn);
+    });
+
+    // header add button focusing the form
+    document.getElementById('btn-add').addEventListener('click', ()=>{
+      document.getElementById('fTitle').focus();
+      window.scrollTo({top:0,behavior:'smooth'});
+    });
+
+    // initial render
+    renderListings();
+
+    // expose for debugging (optional)
+    window._ff_demo = { listings, renderListings };
+  </script>
+</body>
+</html>
